@@ -3,6 +3,21 @@ About tensorboard-data-server-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/tensorboard-data-server-feedstock/blob/main/LICENSE.txt)
 
+
+About tensorboard-data-server
+-----------------------------
+
+Home: https://github.com/tensorflow/tensorboard
+
+Package license: Apache-2.0
+
+Summary: Data server for TensorBoard
+
+Development: https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server
+
+About tensorboard-data-server
+-----------------------------
+
 Home: https://github.com/tensorflow/tensorboard
 
 Package license: Apache-2.0
