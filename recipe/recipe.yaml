@@ -1,0 +1,69 @@
+schema_version: 1
+
+context:
+  version: "0.7.2"
+
+package:
+  name: tensorboard-data-server
+  version: ${{ version }}
+
+source:
+  url: https://github.com/tensorflow/tensorboard/archive/refs/tags/data-server-v${{ version }}.tar.gz
+  sha256: 02a510803df83cc66564964a0087adc6e2aabcb0b7617b7258b80e3115624bdd
+  patches:
+    - if: win
+      then: 0001-Do-not-try-to-remove-tmpdir-on-Windows.patch
+    - if: osx and arm64
+      then: 0002-do-not-use-platform-tag.patch
+
+# Windows is currently unsupported, so we build an universal dummy wheel instead for Windows
+# See https://github.com/tensorflow/tensorboard/blob/348af4c/tensorboard/data/server/pip_package/build.py#L78-L86
+build:
+  number: 0
+  script:
+    env:
+      # Only used by build.bat
+      WHEELNAME: tensorboard_data_server-${{ version }}-py3-none-any.whl
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - if: not win
+      then:
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - ${{ compiler('rust') }}
+        - cargo-bundle-licenses
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: not win
+      then: openssl
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - tensorboard_data_server
+      # The v0 recipe did not run `pip check`
+      pip_check: false
+
+about:
+  homepage: https://github.com/tensorflow/tensorboard
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - if: not win
+      then: THIRDPARTY.yml
+  summary: Data server for TensorBoard
+  repository: https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server
+
+extra:
+  recipe-maintainers:
+    - Carreau
+    - ngam

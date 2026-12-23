@@ -3,6 +3,7 @@
 set -euxo pipefail
 
 pushd tensorboard/data/server
+cargo-bundle-licenses --format yaml --output "$SRC_DIR/THIRDPARTY.yml"
 cargo build --release
 
 pushd pip_package
